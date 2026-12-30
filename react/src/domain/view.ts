@@ -47,7 +47,7 @@ export function initiativeViews(data: StrategyData): InitiativeView[] {
 }
 
 export function quarterView(data: StrategyData, quarter: string): QuarterView {
-  const info = quarterInfo(quarter, data.demoToday);
+  const info = quarterInfo(data, quarter);
   const people = new Map(data.people.map(p => [p.id, p]));
   const allInitiatives = initiativeViews(data), byId = new Map(allInitiatives.map(i => [i.initiative.id, i]));
   const checkIns = Map.groupBy(data.checkIns, c => c.keyResultId), links = Map.groupBy(data.links, l => l.keyResultId);

@@ -34,7 +34,7 @@ export function compose({ prompt, snapshot: { view, data }, filters, selectedId 
   const pillar = data.pillars.find(p => p.id === filters.pillar)?.name, owner = data.people.find(p => p.id === filters.owner)?.name;
   const narrowed = [pillar && `pillar "${pillar}"`, owner && `owner ${owner}`, filters.statuses.length && `status ${filters.statuses.join(' or ')}`,
     filters.unlinked && 'key results without an initiative', filters.initiative && `initiative "${data.initiatives.find(i => i.id === filters.initiative)?.name ?? filters.initiative}"`, filters.search.trim() && `search "${filters.search.trim()}"`].filter(Boolean).join(', ');
-  const scope = `${view.info.label}, ${view.info.closed ? 'final results' : `as of ${isoLabel(view.info.asOf)}`}, ${narrowed ? `filtered by ${narrowed}` : `all ${view.objectives.length} objectives`}`;
+  const scope = `${view.info.label} (${isoLabel(view.info.start)} to ${isoLabel(view.info.end)}), ${view.info.closed ? 'final results' : `as of ${isoLabel(view.info.asOf)}`}, ${narrowed ? `filtered by ${narrowed}` : `all ${view.objectives.length} objectives`}`;
   const reply = (html: string, evidenceIds: string[], suggestion: AssistantAnswer['suggestion'] = null): AssistantAnswer =>
     ({ text: `${html}<p class="assistant-scope">Scope: ${escape(scope)}.</p>`, scope, evidenceIds, suggestion });
   const good = view.info.closed ? 'Delivered' : 'On track', behind = objectives.filter(o => o.status !== good).sort((a, b) => a.pace - b.pace);

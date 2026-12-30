@@ -45,6 +45,8 @@ export const SYNCFUSION_FORMATS = { money: 'C0', count: 'N0', percent: 'P1' } as
 export const isoLabel = (iso: string): string => dateLabel(new Date(`${iso}T00:00:00`));
 /** Short form for chart axes. Dec 15 */
 export const shortDay = (iso: string): string => isoLabel(iso).split(',')[0];
+/** A quarter in a list: Q4 (Oct 15 – Jan 14). */
+export const quarterChoice = (q: { label: string; start: string; end: string }): string => `${q.label} (${shortDay(q.start)} – ${shortDay(q.end)})`;
 /** A key result's value with its unit. */
 export function unitValue(value: number, unit: string): string {
   const plain = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(value);

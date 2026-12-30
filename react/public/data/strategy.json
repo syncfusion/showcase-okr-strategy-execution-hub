@@ -1,7 +1,13 @@
 {
- "schemaVersion": 1,
- "datasetVersion": "2026.12.1",
+ "schemaVersion": 2,
+ "datasetVersion": "2026.12.2",
  "demoToday": "2026-12-15",
+ "quarters": [
+  {"id":"2026-Q1","start":"2026-01-01","end":"2026-03-31"},
+  {"id":"2026-Q2","start":"2026-04-01","end":"2026-06-30"},
+  {"id":"2026-Q3","start":"2026-07-01","end":"2026-09-30"},
+  {"id":"2026-Q4","start":"2026-10-01","end":"2026-12-31"}
+ ],
  "pillars": [
   {"id":"PIL-1","name":"Grow recurring revenue","order":1},
   {"id":"PIL-2","name":"Delight every customer","order":2},
@@ -2342,8 +2348,8 @@
   {"id":"REV-01","quarter":"2026-Q1","title":"Q1 close: a strong start on revenue","authorId":"PER-16","status":"published","updatedAt":"2026-04-08","publishedAt":"2026-04-08","bodyHtml":"<h3>What moved</h3><p>Revenue and security commitments landed. Pricing research ran longer than planned.</p><h3>What we learned</h3><p>Teams with one clear owner per key result reported sooner.</p><h3>Decisions</h3><ul><li>Keep three key results per objective.</li><li>Name one owner for each.</li></ul>"},
   {"id":"REV-02","quarter":"2026-Q2","title":"Q2 close: onboarding finds its footing","authorId":"PER-16","status":"published","updatedAt":"2026-07-09","publishedAt":"2026-07-09","bodyHtml":"<h3>What moved</h3><p>Onboarding and insight work both reached their goal scores.</p><h3>What slowed us</h3><p>Close automation started late and missed its target.</p><h3>Decisions</h3><ul><li>Fund invoice automation through the third quarter.</li></ul>"},
   {"id":"REV-03","quarter":"2026-Q3","title":"Q3 close: platform steady, feedback behind","authorId":"PER-09","status":"published","updatedAt":"2026-10-08","publishedAt":"2026-10-08","bodyHtml":"<h3>What moved</h3><p>Platform commitments were met in full.</p><h3>What slowed us</h3><p>Feedback replies fell behind as volume grew.</p><h3>Decisions</h3><ul><li>Extend the voice-of-customer hub to support.</li></ul>"},
-  {"id":"REV-04","quarter":"2026-Q4","title":"October check-in: early pace is healthy","authorId":"PER-16","status":"published","updatedAt":"2026-11-05","publishedAt":"2026-11-05","bodyHtml":"<h3>Headline</h3><p>Most objectives are on pace four weeks in.</p><h3>Watch list</h3><p>Value pricing and critical hiring need attention.</p><h3>Decisions</h3><ul><li>Review pricing exceptions every week.</li></ul>"},
-  {"id":"REV-05","quarter":"2026-Q4","title":"November check-in: two objectives need help","authorId":"PER-09","status":"published","updatedAt":"2026-12-03","publishedAt":"2026-12-03","bodyHtml":"<h3>Headline</h3><p>Pricing and critical hiring remain off track.</p><h3>Watch list</h3><p>Guided data import is late and holds back time to first value.</p><h3>Decisions</h3><ul><li>Move two engineers to guided data import.</li></ul>"},
+  {"id":"REV-04","quarter":"2026-Q4","title":"Early check-in: pace is healthy","authorId":"PER-16","status":"published","updatedAt":"2026-11-05","publishedAt":"2026-11-05","bodyHtml":"<h3>Headline</h3><p>Most objectives are on pace four weeks in.</p><h3>Watch list</h3><p>Value pricing and critical hiring need attention.</p><h3>Decisions</h3><ul><li>Review pricing exceptions every week.</li></ul>"},
+  {"id":"REV-05","quarter":"2026-Q4","title":"Mid-quarter check-in: two objectives need help","authorId":"PER-09","status":"published","updatedAt":"2026-12-03","publishedAt":"2026-12-03","bodyHtml":"<h3>Headline</h3><p>Pricing and critical hiring remain off track.</p><h3>Watch list</h3><p>Guided data import is late and holds back time to first value.</p><h3>Decisions</h3><ul><li>Move two engineers to guided data import.</li></ul>"},
   {"id":"REV-06","quarter":"2026-Q4","title":"Q4 close: draft narrative","authorId":"PER-16","status":"draft","updatedAt":"2026-12-14","publishedAt":null,"bodyHtml":"<h3>Headline</h3><p>To be completed after the final check-ins.</p><h3>Decisions</h3><ul><li>Confirm first-quarter priorities.</li></ul>"}
  ]
 }

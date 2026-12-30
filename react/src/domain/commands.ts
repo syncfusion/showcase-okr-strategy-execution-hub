@@ -17,7 +17,7 @@ export const LIMITS: Record<Unit, { min: number; max: number; hint: string }> = 
 function closedQuarter(data: StrategyData, keyResultId: string): string | null {
   const kr = data.keyResults.find(k => k.id === keyResultId), objective = data.objectives.find(o => o.id === kr?.objectiveId);
   if (!objective) return 'This key result no longer exists.';
-  const info = quarterInfo(objective.quarter, data.demoToday);
+  const info = quarterInfo(data, objective.quarter);
   return info.closed ? `${info.label} is closed, so its results are final.` : null;
 }
 

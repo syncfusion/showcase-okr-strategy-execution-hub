@@ -1,9 +1,10 @@
 // Writes public/data/strategy.json: the deterministic synthetic dataset.
+// Its dates are base dates; the app moves them forward by whole weeks (src/domain/roll.ts).
 // Fixed seed, no clock: running it twice gives the same bytes. Bump DATASET_VERSION with any change.
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const DATASET_VERSION = '2026.12.1', DEMO_TODAY = '2026-12-15';
+const DATASET_VERSION = '2026.12.2', DEMO_TODAY = '2026-12-15';
 let seed = 20261215;
 const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
 const between = (low, high) => low + (high - low) * random();
@@ -149,12 +150,12 @@ const reviews = [
   review('REV-01', '2026-Q1', 'Q1 close: a strong start on revenue', 'PER-16', 'published', '2026-04-08', [['What moved', 'Revenue and security commitments landed. Pricing research ran longer than planned.'], ['What we learned', 'Teams with one clear owner per key result reported sooner.']], ['Keep three key results per objective.', 'Name one owner for each.']),
   review('REV-02', '2026-Q2', 'Q2 close: onboarding finds its footing', 'PER-16', 'published', '2026-07-09', [['What moved', 'Onboarding and insight work both reached their goal scores.'], ['What slowed us', 'Close automation started late and missed its target.']], ['Fund invoice automation through the third quarter.']),
   review('REV-03', '2026-Q3', 'Q3 close: platform steady, feedback behind', 'PER-09', 'published', '2026-10-08', [['What moved', 'Platform commitments were met in full.'], ['What slowed us', 'Feedback replies fell behind as volume grew.']], ['Extend the voice-of-customer hub to support.']),
-  review('REV-04', '2026-Q4', 'October check-in: early pace is healthy', 'PER-16', 'published', '2026-11-05', [['Headline', 'Most objectives are on pace four weeks in.'], ['Watch list', 'Value pricing and critical hiring need attention.']], ['Review pricing exceptions every week.']),
-  review('REV-05', '2026-Q4', 'November check-in: two objectives need help', 'PER-09', 'published', '2026-12-03', [['Headline', 'Pricing and critical hiring remain off track.'], ['Watch list', 'Guided data import is late and holds back time to first value.']], ['Move two engineers to guided data import.']),
+  review('REV-04', '2026-Q4', 'Early check-in: pace is healthy', 'PER-16', 'published', '2026-11-05', [['Headline', 'Most objectives are on pace four weeks in.'], ['Watch list', 'Value pricing and critical hiring need attention.']], ['Review pricing exceptions every week.']),
+  review('REV-05', '2026-Q4', 'Mid-quarter check-in: two objectives need help', 'PER-09', 'published', '2026-12-03', [['Headline', 'Pricing and critical hiring remain off track.'], ['Watch list', 'Guided data import is late and holds back time to first value.']], ['Move two engineers to guided data import.']),
   review('REV-06', '2026-Q4', 'Q4 close: draft narrative', 'PER-16', 'draft', '2026-12-14', [['Headline', 'To be completed after the final check-ins.']], ['Confirm first-quarter priorities.']),
 ];
 
-const data = { schemaVersion: 1, datasetVersion: DATASET_VERSION, demoToday: DEMO_TODAY, pillars, people, objectives, keyResults, checkIns, initiatives, stages, links, reviews };
+const data = { schemaVersion: 2, datasetVersion: DATASET_VERSION, demoToday: DEMO_TODAY, quarters: quarters.map(([id, start, end]) => ({ id, start, end })), pillars, people, objectives, keyResults, checkIns, initiatives, stages, links, reviews };
 const text = '{\n' + Object.entries(data).map(([key, value]) => ` ${JSON.stringify(key)}: ` + (Array.isArray(value) ? '[\n' + value.map(row => '  ' + JSON.stringify(row)).join(',\n') + '\n ]' : JSON.stringify(value))).join(',\n') + '\n}\n';
 writeFileSync(process.argv[2] ?? fileURLToPath(new URL('../public/data/strategy.json', import.meta.url)), text);
 console.log(Object.fromEntries(Object.entries(data).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, v.length])));

@@ -1,9 +1,11 @@
-// Entities of public/data/strategy.json, schema version 1. Dates are ISO calendar dates (YYYY-MM-DD).
-export type Quarter = string; // '2026-Q4'
+// Entities of public/data/strategy.json, schema version 2. Dates are ISO calendar dates (YYYY-MM-DD).
+export type Quarter = string; // '2026-Q4': a fixed key, not a date. Pages show QuarterInfo.label
 export type Unit = 'percent' | 'days' | 'count' | 'usd' | 'rating';
 export type ObjectiveType = 'committed' | 'aspirational';
 export type InitiativeStatus = 'planned' | 'in-progress' | 'blocked' | 'done';
 
+/** The company's own quarter. Its dates move with the rest of the data, so it need not match a calendar quarter. */
+export interface QuarterDates { id: Quarter; start: string; end: string }
 export interface Pillar { id: string; name: string; order: number }
 export interface Person { id: string; name: string; role: string; department: string }
 export interface Objective { id: string; pillarId: string; quarter: Quarter; title: string; type: ObjectiveType; ownerId: string; department: string }
@@ -15,7 +17,7 @@ export interface Link { keyResultId: string; initiativeId: string }
 export interface Review { id: string; quarter: Quarter; title: string; authorId: string; status: 'draft' | 'published'; bodyHtml: string; updatedAt: string; publishedAt: string | null }
 
 export interface StrategyData {
-  schemaVersion: number; datasetVersion: string; demoToday: string;
+  schemaVersion: number; datasetVersion: string; demoToday: string; quarters: QuarterDates[];
   pillars: Pillar[]; people: Person[]; objectives: Objective[]; keyResults: KeyResult[]; checkIns: CheckIn[];
   initiatives: Initiative[]; stages: Stage[]; links: Link[]; reviews: Review[];
 }

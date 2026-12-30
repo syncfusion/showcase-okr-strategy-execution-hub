@@ -104,8 +104,10 @@ Syncfusion licensing is client-side, so a production build contains the license 
 
 ## Notes and limitations
 
-- All people, projects, and figures are sample data. The app's "today" is fixed at December 15, 2026.
-- Changes are kept in the visitor's own browser, and **Reset to demo data** restores the original set. Set `VITE_APP_PROFILE=public` in `.env` to keep changes only until the browser tab closes.
+- All people, projects, and figures are sample data.
+- The dates stay current. `public/data/strategy.json` is written for December 15, 2026, and when the app opens it moves every date forward by whole weeks, so "today" is the most recent Tuesday and the scores stay the same. The code is in `src/domain/roll.ts`. To use real dates, make `rollData` return the data unchanged.
+- The quarters move with the dates. They are the sample company's own quarters, shown with their dates, and usually do not match calendar quarters.
+- Changes are kept in the visitor's own browser, and **Reset to demo data** restores the original set. Saved changes hold the demo in the week they were made; the reset also moves it to the current week. Changes saved by a copy from before December 30, 2026 are cleared once. Set `VITE_APP_PROFILE=public` in `.env` to keep changes only until the browser tab closes.
 - To connect your own backend, replace the adapters in `src/adapters/`. The interfaces they implement are in `src/application/`.
 - The assistant is a sample. It does not call any external AI model or send data anywhere. To connect a real one, implement `AssistantProvider` and keep the model's key on your server, never in the browser.
 - The limits for "at risk" and "late" are sample values in `src/domain/scoring.ts`.

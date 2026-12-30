@@ -2,8 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { checkIn, linkInitiative, unlinkInitiative } from '../src/domain/commands.ts';
-import { compactMoney, money, slipLabel, unitValue } from '../src/domain/format.ts';
-import { periodOptions } from '../src/domain/periods.ts';
+import { compactMoney, money, quarterChoice, slipLabel, unitValue } from '../src/domain/format.ts';
 import { initiativeProgress, keyResultScore, okrStatus, quarterInfo, round2, scheduleHealth } from '../src/domain/scoring.ts';
 import { NO_FILTERS, filterObjectives, treeRows } from '../src/domain/tree.ts';
 import { NO_CHANGES, type StrategyData } from '../src/domain/types.ts';
@@ -19,10 +18,10 @@ test('score vectors from the data contract', () => {
   for (const [baseline, target, current, expected] of cases) assert.equal(round2(keyResultScore({ baseline, target }, current)), expected);
 });
 test('quarter: 92 days, 76 elapsed at demo-today', () => {
-  const info = quarterInfo(Q4, data.demoToday);
+  const info = quarterInfo(data, Q4);
   assert.equal(info.elapsed, 76 / 92); assert.equal(info.closed, false); assert.equal(info.end, '2026-12-31');
   assert.equal(round2(0.7 * info.elapsed), 0.58); assert.equal(round2(info.elapsed), 0.83);
-  assert.deepEqual([quarterInfo('2026-Q1', data.demoToday).closed, quarterInfo('2026-Q1', data.demoToday).elapsed], [true, 1]);
+  assert.deepEqual([quarterInfo(data, '2026-Q1').closed, quarterInfo(data, '2026-Q1').elapsed], [true, 1]);
 });
 test('bands at their edges', () => {
   const at = (pace: number) => okrStatus(pace, 1, false, 'committed');
@@ -112,14 +111,15 @@ test('tree: four levels, unique rows, filters keep ancestors', () => {
 });
 test('validation names the first problem', () => {
   const broken = (change: (d: StrategyData) => void) => { const d = copy(); change(d); return validateData(d) ?? ''; };
-  assert.match(broken(d => { d.schemaVersion = 2; }), /Unsupported/); assert.match(broken(d => { d.objectives.push(d.objectives[0]); }), /Duplicate ID/);
+  assert.match(broken(d => { d.schemaVersion = 1; }), /Unsupported/); assert.match(broken(d => { d.objectives.push(d.objectives[0]); }), /Duplicate ID/);
   assert.match(broken(d => { d.keyResults[0].ownerId = 'PER-99'; }), /does not exist/); assert.match(broken(d => { d.keyResults[0].target = d.keyResults[0].baseline; }), /same baseline/);
   assert.match(broken(d => { d.checkIns[0].date = '2025-12-31'; }), /outside its quarter/); assert.match(broken(d => { d.stages[0].end = '2020-01-01'; }), /ends before/);
   assert.match(broken(d => { d.stages[0].dependsOn = d.stages[1].id; }), /depends on itself/); assert.match(validateData(null) ?? '', /not readable/);
+  assert.match(broken(d => { d.quarters.splice(3, 1); }), /2026-Q4, which does not exist/); assert.match(broken(d => { d.quarters[1].start = '2026-04-02'; }), /does not start the day after/);
+  assert.match(broken(d => { d.quarters[0].end = '2025-01-01'; }), /no valid dates/); assert.match(broken(d => { d.demoToday = '2026-13-01'; }), /no valid date for today/);
   assert.equal(quarterView({ ...copy(), objectives: [], keyResults: [], checkIns: [], links: [] }, Q4).objectives.length, 0);
 });
-test('formats and quarter options', () => {
+test('formats and quarter names', () => {
   assert.deepEqual([money(1240000), compactMoney(1240000), unitValue(64.6, 'percent'), unitValue(1, 'days'), slipLabel(9), slipLabel(0)], ['$1,240,000', '$1.24M', '64.6%', '1 day', '9 days late', 'On plan']);
-  const quarters = periodOptions(data.checkIns.map(c => c.date.slice(0, 7))).filter(p => p.group === 'Quarters').map(p => p.value);
-  assert.deepEqual(quarters, [...QUARTERS].reverse());
+  assert.deepEqual(QUARTERS.map(q => quarterChoice(quarterInfo(data, q))), ['Q1 (Jan 1 – Mar 31)', 'Q2 (Apr 1 – Jun 30)', 'Q3 (Jul 1 – Sep 30)', 'Q4 (Oct 1 – Dec 31)']);
 });

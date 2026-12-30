@@ -12,13 +12,13 @@ const ALL = 'all';
 type Options = { [key: string]: object }[];
 export const runningQuarter = (data: StrategyData): string => {
   const quarters = quarterOptions(data);
-  return (quarters.find(q => !quarterInfo(q.value, data.demoToday).closed) ?? quarters[0]).value;
+  return (quarters.find(q => !quarterInfo(data, q.value).closed) ?? quarters[0]).value;
 };
 
 export function QuarterField({ data, scope, onQuarter }: { data: StrategyData; scope: ScopeControls; onQuarter?: () => void }) {
   const quarters = useMemo(() => quarterOptions(data), [data]);
   return (
-    <FilterField label="Quarter" htmlFor="filter-quarter"><DropDownListComponent id="filter-quarter" dataSource={quarters as unknown as Options} fields={{ text: 'text', value: 'value' }} value={scope.quarter} htmlAttributes={{ 'aria-label': 'Quarter' }}
+    <FilterField label="Quarter" size="period" htmlFor="filter-quarter"><DropDownListComponent id="filter-quarter" dataSource={quarters as unknown as Options} fields={{ text: 'text', value: 'value' }} value={scope.quarter} htmlAttributes={{ 'aria-label': 'Quarter' }}
       change={e => { if (e.isInteracted) { onQuarter?.(); scope.change({ quarter: String(e.value) }); } }} /></FilterField>
   );
 }

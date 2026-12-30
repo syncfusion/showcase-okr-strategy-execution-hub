@@ -1,5 +1,5 @@
-// Browser implementations: the shipped JSON file, and web storage for a visitor's edits.
-import type { LoadedOverlay, Overlay, SessionPersistence, StrategyRepository } from '../application/ports.ts';
+// Browser implementations: the shipped JSON file, the visitor's date, and web storage for a visitor's edits.
+import type { Clock, LoadedOverlay, Overlay, SessionPersistence, StrategyRepository } from '../application/ports.ts';
 
 import { NO_CHANGES, type Changes } from '../domain/types.ts';
 
@@ -15,7 +15,10 @@ export class JsonStrategyRepository implements StrategyRepository {
   }
 }
 
-const isOverlay = (value: Overlay): boolean => value?.overlayVersion === 1 && typeof value.datasetVersion === 'string'
+const pad = (n: number): string => String(n).padStart(2, '0');
+export const localClock: Clock = { date: () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; } };
+
+const isOverlay = (value: Overlay): boolean => value?.overlayVersion === 2 && typeof value.datasetVersion === 'string' && Number.isInteger(value.weeks) && value.weeks >= 0
   && !!value.changes && Object.keys(NO_CHANGES).every(key => Array.isArray({ ...NO_CHANGES, ...value.changes }[key as keyof Changes]));
 
 /** Public profile: sessionStorage, private to the tab. Customer profile: localStorage, this browser only. */

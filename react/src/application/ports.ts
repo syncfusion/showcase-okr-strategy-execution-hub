@@ -4,8 +4,10 @@ import type { TreeFilters } from '../domain/tree.ts';
 import type { QuarterView } from '../domain/view.ts';
 
 export interface StrategyRepository { load(): Promise<unknown> }
+/** The visitor's calendar date, YYYY-MM-DD. */
+export interface Clock { date(): string }
 
-export interface Overlay { overlayVersion: 1; datasetVersion: string; changes: Changes; layout: unknown; savedAt: string }
+export interface Overlay { overlayVersion: 2; datasetVersion: string; /** How far the demo had moved when the edits were made. */ weeks: number; changes: Changes; layout: unknown; savedAt: string }
 export type LoadedOverlay = { overlay: Overlay | null; notice: string | null };
 export interface SessionPersistence {
   load(datasetVersion: string): LoadedOverlay;

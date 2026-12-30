@@ -1,5 +1,5 @@
 // Scoring, pace and schedule rules. Pure functions.
-import type { InitiativeStatus, KeyResult, ObjectiveType, Quarter, Stage } from './types.ts';
+import type { InitiativeStatus, KeyResult, ObjectiveType, Quarter, Stage, StrategyData } from './types.ts';
 
 const DAY = 86400000;
 const ms = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
@@ -19,12 +19,11 @@ export interface QuarterInfo { quarter: Quarter; label: string; start: string; e
 export const elapsedOn = (info: Pick<QuarterInfo, 'start' | 'end'>, date: string): number =>
   Math.min(1, Math.max(0, (daysBetween(info.start, date) + 1) / (daysBetween(info.start, info.end) + 1)));
 
-export function quarterInfo(quarter: Quarter, today: string): QuarterInfo {
-  const [year, q] = [Number(quarter.slice(0, 4)), Number(quarter.slice(-1))];
-  const start = `${year}-${String(q * 3 - 2).padStart(2, '0')}-01`;
-  const end = new Date(Date.UTC(year, q * 3, 0)).toISOString().slice(0, 10);
-  const closed = end < today, asOf = closed ? end : today;
-  return { quarter, label: `Q${q} ${year}`, start, end, asOf, closed, elapsed: elapsedOn({ start, end }, asOf) };
+/** `quarter` must be one the data has. The label carries no year: the dates beside it do. */
+export function quarterInfo({ quarters, demoToday }: Pick<StrategyData, 'quarters' | 'demoToday'>, quarter: Quarter): QuarterInfo {
+  const { start, end } = quarters.find(q => q.id === quarter)!;
+  const closed = end < demoToday, asOf = closed ? end : demoToday;
+  return { quarter, label: quarter.slice(-2), start, end, asOf, closed, elapsed: elapsedOn({ start, end }, asOf) };
 }
 
 export const goalScore = (type: ObjectiveType): number => (type === 'committed' ? 1 : 0.7);

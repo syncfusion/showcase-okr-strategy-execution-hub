@@ -61,7 +61,11 @@ body { margin: 0; background: var(--app-shell-bg); color: var(--color-sf-fg-prim
 
 /* Filters: the Card theme centres its children, which shrank the fields */
 .filter-bar.e-card > .filter-field { justify-content: stretch; justify-items: stretch; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 768px) { .filter-bar.e-card { column-gap: var(--sf-space-5); } .filter-bar.e-card > .filter-field { flex: 1 1 128px; width: auto; max-width: 164px; } }
+@media (min-width: 768px) { .filter-bar.e-card { column-gap: var(--sf-space-5); } .filter-bar.e-card > .filter-field { flex: 1 1 128px; width: auto; max-width: 164px; }
+  /* The quarter carries its dates, "Q4 (Sep 30 – Dec 30)", and must never be cut off. */
+  .filter-bar.e-card > .filter-field--period { flex: 1 0 188px; max-width: 200px; }
+  /* Several fields: closer together, so they and Reset stay on one row. */
+  .filter-bar.e-card:has(> .filter-field ~ .filter-field) { column-gap: var(--sf-space-5); } }
 
 /* Objectives & Key Results */
 .trace-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sf-space-4); align-items: start; }

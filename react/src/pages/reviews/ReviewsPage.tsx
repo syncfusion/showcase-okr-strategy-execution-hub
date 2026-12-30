@@ -83,7 +83,7 @@ export default function ReviewsPage() {
           actions={!locked && <ButtonComponent cssClass="e-outline e-small icon-button" onClick={addSnapshot}><Camera size={14} aria-hidden="true" />Insert status snapshot</ButtonComponent>}>
           {/* The title is a document heading of up to 120 characters, so it takes the editor's width. */}
           <div className="review-form" data-wide-field key={open.serial}>
-            {!locked && <Field id="review-title" label="Title" error={errors.title}><TextBoxComponent id="review-title" ref={title} value={open.title} placeholder="For example, December check-in" /></Field>}
+            {!locked && <Field id="review-title" label="Title" error={errors.title}><TextBoxComponent id="review-title" ref={title} value={open.title} placeholder="For example, Mid-quarter check-in" /></Field>}
             <Suspense fallback={<LoadingState label="Loading editor…" />}><ReviewEditor html={open.html} readOnly={locked} editor={editor} onReady={() => { start.current = editor.current?.getHtml() ?? null; }} /></Suspense>
             <FieldError id="review-error" message={errors.body ?? errors.form} />
             {!locked && <div className="dialog-actions">{open.id && <ButtonComponent cssClass="e-outline e-danger icon-button dialog-actions__first" onClick={() => setAsking({ kind: 'delete' })}><Trash2 size={16} aria-hidden="true" />Delete draft</ButtonComponent>}<ButtonComponent onClick={() => save(false)}>Save draft</ButtonComponent><ButtonComponent isPrimary onClick={() => setAsking({ kind: 'publish' })}>Publish</ButtonComponent></div>}

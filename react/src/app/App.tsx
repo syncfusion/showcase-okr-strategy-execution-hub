@@ -35,7 +35,7 @@ function Workspace() {
   const { theme, ready, toggle } = useTheme(), toast = useRef<ToastComponent>(null);
   const [assistantOpen, setAssistantOpen] = useState(false), [resetting, setResetting] = useState(false);
   const page = PAGES.find(p => p.path === location.pathname) ?? PAGES[0];
-  const info = session.data && scope.quarter ? quarterInfo(scope.quarter, session.data.demoToday) : null;
+  const info = session.data && scope.quarter ? quarterInfo(session.data, scope.quarter) : null;
   const notify = useCallback((content: string) => toast.current?.show({ content }), []);
   useEffect(() => { document.title = `${page.label} | OKR & Strategy Execution Hub`; }, [page]);
 
